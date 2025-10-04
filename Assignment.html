@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerBoost - Professional Resume Builder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== Global Styles & Utility ===== */
+       /* ===== Global Styles & Utility ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #333;
+            line-height: 1.7;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        .service-card p {
+            /* Keep text concise, but allow flexibility */
+            display: -webkit-box;
+            -webkit-line-clamp: 3; /* Limit to 3 lines on desktop */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* ===== Header, Sidebar (Retained) ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #ff4a6b;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        nav ul li {
+            font-size: 1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li:hover a {
+            color: #ff4a6b;
+        }
+
+
+        nav ul li i {
+            color: #ff4a6b;
+        }
+
+        .btn-primary {
+            background: #ff4a6b;
+            color: #fff;
+            padding: 0.8rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 10px rgba(255, 74, 107, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #e63f5c;
+        }
+        
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ff4a6b;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -260px;
+            width: 250px;
+            height: 100%;
+            background: #ffeef2;
+            box-shadow: -4px 0 10px rgba(0, 0, 0, 0.1);
+            padding: 2rem 1rem;
+            transition: right 0.3s ease-in-out;
+            z-index: 2000;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar .close-btn {
+            font-size: 1.5rem;
+            text-align: right;
+            margin-bottom: 2rem;
+            cursor: pointer;
+            color: #ff4a6b;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar ul li i {
+            color: #ff4a6b;
+            font-size: 1.3rem;
+        }
+
+        .sidebar ul li a:hover {
+            color: #ff4a6b;
+            font-weight: 700;
+        }
+        
+        /* ===== Hero Section (MODIFIED FOR FULL-EDGE IMAGE) ===== */
+        .hero {
+            /* Remove container max-width restriction on the hero itself */
+            width: 100%;
+            max-width: none; 
+            
+            display: flex;
+            justify-content: space-between;
+            background: #fed4de;
+            align-items: flex-end; /* Align items to the bottom */
+            padding: 5rem 0 0 0; /* Adjusted padding: 5rem top, 0 on sides/bottom */
+            min-height: 80vh;
+            position: relative; /* Needed for absolute positioning of image/content */
+        }
+        
+        /* Inner Container for Text Alignment (Same as original .container) */
+        .hero .container-content {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 2rem; /* Add bottom padding to lift content slightly */
+            height: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+
+        .hero-text {
+            flex: 1;
+            max-width: 50%;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            padding: 0.5rem 0;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .hero-text h1 span {
+            color: #ff4a6b;
+        }
+
+        .hero-text p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .hero-text .key-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-text .key-features li {
+            font-weight: 600;
+            padding: 0.3rem 0;
+            color: #333;
+        }
+
+        /* Image Styling to Fix to Edge */
+        .hero img {
+            position: absolute; /* Take image out of the flow */
+            bottom: 0; /* Stick to the bottom of the hero section */
+            right: 0; /* Stick to the right edge of the viewport */
+            /* Calculate width: 50% of the main content area + the margin outside the .container-content */
+            /* Using a fixed percentage or max-width here is simpler for responsive design */
+            width: 50%; 
+            max-width: 550px; /* Optional: cap the image size */
+            height: 100%;
+            object-fit: contain; /* Ensure the full image is visible */
+            object-position: bottom right; /* Pin the image to the bottom-right corner */
+            z-index: 5; /* Place image behind text content */
+        }
+        
+        .rating-box {
+            margin-top: 1.5rem;
+            padding: 1rem 1.5rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .rating-box .stars {
+            color: #FFD700;
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        /* ===== Services Section (Retained - Perfected) ===== */
+        .services {
+            text-align: center;
+            padding: 5rem 0;
+            background: #f8f8f8;
+        }
+
+        .services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            font-weight: 700;
+            color: #333;
+            line-height: 1.2;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card img {
+            width: 100px; 
+            height: 100px;
+            margin: 0 auto 1rem auto;
+            background: #ffeef2; 
+            padding: 15px;
+            border-radius: 50%;
+            object-fit: contain;
+            border: 2px solid #ff4a6b; 
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.75rem;
+            color: #333;
+            font-size: 1.3rem;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .service-card h3::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 3px;
+            background: #ff4a6b;
+            border-radius: 3px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+
+        /* ===== Responsive (MODIFIED) ===== */
+        @media(max-width: 992px) {
+            .hero-text {
+                max-width: 100%; /* Allow text to use full width above image */
+            }
+            .hero img {
+                position: relative; /* Back to normal flow on smaller screens */
+                width: 100%;
+                max-width: 400px;
+                height: auto;
+                object-fit: contain;
+                margin-top: 1.5rem;
+                object-position: center;
+                /* Remove edge sticking on smaller devices */
+                bottom: auto;
+                right: auto;
+            }
+            .hero, .hero .container-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                min-height: auto;
+                padding: 3rem 0;
+            }
+            .hero .container-content {
+                padding-bottom: 0;
+            }
+        }
+
+        @media(max-width: 768px) {
+            nav ul, .btn-primary {
+                display: none;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero-text {
+                order: 2;
+            }
+
+            .hero img {
+                order: 1;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.2rem;
+                padding-top: 2rem;
+            }
+            
+            .hero-text .key-features {
+                text-align: left;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .services h2 {
+                font-size: 1.8rem;
+            }
+            
+            .service-card p {
+                -webkit-line-clamp: unset; 
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+        function toggleSidebar() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+    </script>
+    
+    <header class="container">
+        <div class="logo">CareerBoost</div>
+        <nav>
+            <ul>
+                <li><i class="fa-solid fa-house"></i><a href="#">Home</a></li>
+                <li><i class="fa-solid fa-briefcase"></i><a href="#">Services</a></li>
+                <li><i class="fa-solid fa-tags"></i><a href="#">Pricing</a></li>
+                <li><i class="fa-solid fa-envelope"></i><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="#" class="btn-primary">Get Started</a>
+        <div class="hamburger" onclick="toggleSidebar()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </header>
+
+    <div class="sidebar" id="sidebar">
+        <div class="close-btn" onclick="toggleSidebar()"><i class="fa-solid fa-xmark"></i></div>
+        <ul>
+            <li><i class="fa-solid fa-house"></i><a href="#">Home</a></li>
+            <li><i class="fa-solid fa-briefcase"></i><a href="#">Services</a></li>
+            <li><i class="fa-solid fa-tags"></i><a href="#">Pricing</a></li>
+            <li><i class="fa-solid fa-envelope"></i><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    <section class="hero container">
+        <div class="hero-text">
+            <h1>Land Your Dream Job. Your Resume <span>Deserves A Yes.</span></h1>
+            <p>Stop submitting plain documents. Stand out from the crowd with a professionally designed, **ATS-friendly** resume template that gets noticed by hiring managers.</p>
+            
+            <ul class="key-features">
+                <li>✅ ATS-Friendly & Recruiter-Approved Designs</li>
+                <li>⚡️ Easy Customization in Minutes</li>
+                <li>🖥 Instant Download (MS Word & PDF)</li>
+            </ul>
+
+            <a href="#" class="btn-primary">Build My Interview-Winning Resume</a>
+            
+            <div class="rating-box">
+                <span class="stars">⭐⭐⭐⭐⭐</span> **4.9/5** based on **10,000+** Reviews
+            </div>
+        </div>
+        <img src="girl.png" alt="Professional woman customizing a resume on a large monitor" loading="lazy">
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2>You're Not Just Another Applicant. And Your Resume Shouldn't Look Like One.</h2>
+            <div class="service-grid">
+                
+                <div class="service-card">
+                    <img src="modern.png" alt="Icon representing a modern resume template">
+                    <h3>Modern, ATS-Friendly Templates</h3>
+                    <p>
+                        Our templates are built on modern design principles and optimized to be 100% compatible with Applicant Tracking Systems (ATS). Choose from a wide range of styles guaranteed to get your application seen.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <img src="easy.png" alt="Icon representing an easy-to-use editing tool">
+                    <h3>Drag-and-Drop Easy Customization</h3>
+                    <p>
+                        No design skills needed. Edit your entire resume directly in your browser with our intuitive drag-and-drop editor. Easily change fonts, colors, layouts, and sections in minutes, so you can focus on writing compelling content.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <img src="expert.png" alt="Icon representing expert advice or guidance">
+                    <h3>Built-in Expert Guidance & Tips</h3>
+                    <p>
+                        Stop guessing. Our builder includes contextual tips and pre-written phrases for every section, backed by certified career coaches.
+                    </p>
+                </div>
+                
+                <div class="service-card">
+                    <img src="instant.png" alt="Icon representing instant download speed">
+                    <h3>Instant Download in Multiple Formats</h3>
+                    <p>
+                        Finish your resume and download it immediately. Apply faster and never miss a deadline with instant, reliable file generation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>
